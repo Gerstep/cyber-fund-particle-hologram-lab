@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cyber-Fund interactive particle hologram prototype."
+    />
+    <title>Cyber-Fund Particle Hologram Lab</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2305060b'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23ff192f'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="hologram-canvas" aria-label="Interactive particle hologram stage"></canvas>
+
+      <div class="scanline" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="mono-line">
+          <span>CYBER•FUND</span>
+          <span>/</span>
+          <span>PARTICLE.HOLOGRAM.LAB</span>
+          <span>/</span>
+          <span>2026 PROTOTYPE</span>
+        </div>
+        <div class="mono-line right">
+          <span id="quality-label">AUTO</span>
+          <span>/</span>
+          <span id="fps-label">-- FPS</span>
+        </div>
+      </header>
+
+      <main class="stage-copy">
+        <div class="chip">05 • IMAGERY SYSTEM</div>
+        <h1>
+          <span>Particle</span>
+          <span>holograms</span>
+        </h1>
+        <p>
+          Abstract systems and recognizable forms rendered as luminous point
+          clouds for the Cyber-Fund brand language.
+        </p>
+      </main>
+
+      <section class="brand-lockup" aria-label="Cyber-Fund lockup">
+        <div class="wordmark">
+          <span>cyber</span>
+          <span class="dot"></span>
+          <span>Fund</span>
+        </div>
+        <div class="caption">
+          <span id="figure-label">FIG.01 • MOTION • "APERTURE"</span>
+          <span>JETBRAINS MONO • HELVETICA NOW</span>
+        </div>
+      </section>
+
+      <aside class="control-rail" aria-label="Visualization controls">
+        <div class="rail-head">
+          <div>
+            <span class="rail-kicker">Type [ quick start ]</span>
+            <h2>Hologram Console</h2>
+          </div>
+          <button class="icon-button" id="collapse-controls" type="button" aria-label="Collapse controls">
+            <i data-lucide="panel-right-close"></i>
+          </button>
+        </div>
+
+        <div class="preset-grid" id="preset-grid" aria-label="Particle presets">
+          <button class="preset is-active" type="button" data-scene="aperture">
+            <span>01</span>Aperture
+          </button>
+          <button class="preset" type="button" data-scene="human">
+            <span>02</span>Human
+          </button>
+          <button class="preset" type="button" data-scene="flower">
+            <span>03</span>Flower
+          </button>
+          <button class="preset" type="button" data-scene="mesh">
+            <span>04</span>Agent Mesh
+          </button>
+          <button class="preset" type="button" data-scene="vault">
+            <span>05</span>Vault Object
+          </button>
+          <button class="preset" type="button" data-scene="wave">
+            <span>06</span>Signal Wave
+          </button>
+        </div>
+
+        <div class="control-section">
+          <label class="field">
+            <span>Color system</span>
+            <select id="palette">
+              <option value="spectrum">Electric spectrum</option>
+              <option value="glacial">Glacial bloom</option>
+              <option value="ember">Signal ember</option>
+              <option value="mono">Mono ice</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Interaction field</span>
+            <select id="interaction-mode">
+              <option value="wake">Silk wake</option>
+              <option value="vortex">Vortex shear</option>
+              <option value="magnet">Magnetic pull</option>
+              <option value="repel">Repel lens</option>
+              <option value="scan">Scan ripple</option>
+              <option value="ambient">Ambient only</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Interaction strength <output id="interaction-output">62</output></span>
+            <input id="interaction-strength" type="range" min="0" max="100" value="62" />
+          </label>
+
+          <label class="field">
+            <span>Particle budget <output id="particle-output">18K</output></span>
+            <input id="particles" type="range" min="6000" max="28000" step="1000" value="18000" />
+          </label>
+
+          <label class="field">
+            <span>Motion energy <output id="motion-output">48</output></span>
+            <input id="motion" type="range" min="0" max="100" value="48" />
+          </label>
+
+          <label class="field">
+            <span>Spatial depth <output id="depth-output">54</output></span>
+            <input id="depth" type="range" min="0" max="100" value="54" />
+          </label>
+
+          <label class="field">
+            <span>Particle scale <output id="scale-output">64</output></span>
+            <input id="scale" type="range" min="24" max="100" value="64" />
+          </label>
+
+          <label class="field">
+            <span>Glow intensity <output id="glow-output">62</output></span>
+            <input id="glow" type="range" min="20" max="100" value="62" />
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <label class="switch">
+            <input id="auto-quality" type="checkbox" checked />
+            <span></span>
+            Auto performance
+          </label>
+          <label class="switch">
+            <input id="guide-frame" type="checkbox" checked />
+            <span></span>
+            Guide frame
+          </label>
+        </div>
+
+        <div class="action-row">
+          <button class="action-button" id="randomize" type="button">
+            <i data-lucide="shuffle"></i>
+            <span>Create variant</span>
+          </button>
+          <button class="action-button" id="benchmark" type="button">
+            <i data-lucide="gauge"></i>
+            <span>Run test</span>
+          </button>
+        </div>
+
+        <div class="program-readout" aria-live="polite">
+          <span>Current program</span>
+          <strong id="program-name">Aperture field</strong>
+          <p id="program-detail">Toroidal brand mark with dense magenta core, violet falloff, and blue outer dust.</p>
+          <dl>
+            <div>
+              <dt>Points</dt>
+              <dd id="readout-points">18,000</dd>
+            </div>
+            <div>
+              <dt>Draw</dt>
+              <dd id="readout-draw">1 call</dd>
+            </div>
+            <div>
+              <dt>Profile</dt>
+              <dd id="readout-profile">desktop</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+
+      <button class="floating-control" id="show-controls" type="button">
+        <i data-lucide="sliders-horizontal"></i>
+        <span>Controls</span>
+      </button>
+
+      <div class="guide-frame" id="guide" aria-hidden="true">
+        <span>FIG. GRID</span>
+        <span>210 × 297MM</span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
